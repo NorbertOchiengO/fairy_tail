@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@custom-variant dark (&:is(.dark *));
+
+:root{--bg:#f7f8fc;--fg:#141936;--card:#ffffff;--mut:#5a6283;--bd:#dde1f0;--sand:#e9edf8}
+.dark{--bg:#0b0f26;--fg:#e9ecfa;--card:#131a3a;--mut:#9aa3c9;--bd:#27305a;--sand:#10163a}
+
+@theme inline{
+  --font-sans:'DM Sans',system-ui,sans-serif;
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  --color-background:var(--bg);--color-foreground:var(--fg);--color-card:var(--card);
+  --color-muted:var(--mut);--color-border:var(--bd);--color-sand:var(--sand);
+  --color-gold:#d9604c;--color-gold-light:#ff9a7a;--color-ink:#0c1030;
+  --tracking-luxury:.28em;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{@apply bg-background text-foreground font-sans antialiased overflow-x-hidden}
+h1,h2,h3{@apply font-serif font-light leading-[1.02]}
+@keyframes float{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-90vh) translateX(40px)}}

@@ -1,0 +1,49 @@
+{
+  "name": "fairy-tail",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:seed:generate": "vite-node scripts/generate-seed-sql.ts",
+    "seo:generate": "vite-node scripts/generate-sitemap.ts",
+    "photos:check": "vite-node scripts/check-photos.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@gsap/react": "^2.1.2",
+    "@hookform/resolvers": "3.10",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.108.6",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^6.28.0",
+    "zod": "3.24"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^25.0.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.7",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "baseUrl": ".",
+    "paths": { "npm:@supabase/supabase-js@2": ["../../node_modules/@supabase/supabase-js"] },
+    "allowImportingTsExtensions": true
+  },
+  "include": ["./**/*.ts", "./deno-shim.d.ts"],
+  "exclude": ["./**/*.test.ts"]
+}

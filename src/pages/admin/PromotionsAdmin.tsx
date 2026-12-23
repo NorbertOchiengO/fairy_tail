@@ -1,0 +1,13 @@
+import { ResourceManager } from '@/components/admin/ResourceManager'
+import { StatusBadge } from '@/components/admin/AdminUi'
+import { d, m } from '@/components/admin/helpers'
+import { useSeo } from '@/hooks/useSeo'
+
+export default function PromotionsAdmin() {
+  useSeo({ title: 'Admin · Promotions', noindex: true })
+  return <ResourceManager table="promotions" title="Promotions" intro="Discounts are validated and applied server-side at quote time. Percent values are 0–100; fixed values are in KES." singular="Promotion" permission="promotions.manage" searchCols={['code', 'name']}
+    defaults={{ active: true, discount_type: 'percent', discount_value: 10, min_spend_minor: 0, applies_to: ['accommodation', 'experience', 'package'], valid_from: null, valid_to: null, max_redemptions: null, redemption_count: 0, per_user_limit: null, show_banner: false, banner_text: null, description: null }}
+    fields={[{ key: 'code', label: 'Code', required: true, hint: 'Upper-case letters/digits' }, { key: 'name', label: 'Name', required: true }, { key: 'description', label: 'Description', nullable: true }, { key: 'discount_type', label: 'Type', type: 'select', options: [{ value: 'percent', label: 'Percent' }, { value: 'fixed', label: 'Fixed amount' }] }, { key: 'discount_value', label: 'Value', type: 'number', min: 0, hint: 'Percent, or minor units for fixed (KES×100)' }, { key: 'min_spend_minor', label: 'Minimum spend', type: 'money' },
+      { key: 'applies_to', label: 'Applies to', type: 'multiselect', options: [{ value: 'accommodation', label: 'Stays' }, { value: 'experience', label: 'Experiences' }, { value: 'package', label: 'Packages' }] }, { key: 'valid_from', label: 'Valid from', type: 'date', nullable: true }, { key: 'valid_to', label: 'Valid to', type: 'date', nullable: true }, { key: 'max_redemptions', label: 'Max redemptions', type: 'number', nullable: true }, { key: 'per_user_limit', label: 'Per-customer limit', type: 'number', nullable: true }, { key: 'active', label: 'Active', type: 'boolean' }, { key: 'show_banner', label: 'Show in site banner', type: 'boolean' }, { key: 'banner_text', label: 'Banner text', nullable: true }]}
+    columns={[{ key: 'c', header: 'Code', cell: (r) => <span className="font-mono font-medium">{r.code}</span> }, { key: 'v', header: 'Discount', cell: (r) => (r.discount_type === 'percent' ? `${r.discount_value}%` : m(r.discount_value)) }, { key: 'd', header: 'Valid', cell: (r) => (r.valid_from || r.valid_to ? `${d(r.valid_from)} → ${d(r.valid_to)}` : 'Always') }, { key: 'u', header: 'Used', cell: (r) => `${r.redemption_count}${r.max_redemptions ? ` / ${r.max_redemptions}` : ''}` }, { key: 's', header: 'Status', cell: (r) => <StatusBadge status={r.active ? 'active' : 'draft'} /> }]} />
+}

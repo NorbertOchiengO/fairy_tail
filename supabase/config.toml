@@ -1,0 +1,62 @@
+# Supabase local/CLI configuration for Fairy Tail.  Run: supabase start && supabase db reset
+project_id = "fairy-tail"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/account", "http://localhost:5173/forgot-password"]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[realtime]
+enabled = true
+
+[functions.payment-webhook]
+verify_jwt = false      # provider callbacks are authenticated by signature/secret, not by a Supabase JWT
+[functions.expire-holds]
+verify_jwt = false      # authenticated by the x-cron-secret header
+[functions.notify]
+verify_jwt = false      # authenticated by the x-cron-secret header
+[functions.quote]
+verify_jwt = false      # public pricing endpoint (anon key still required by the gateway if you leave this true)
+[functions.create-booking]
+verify_jwt = false      # guest checkout allowed; the function reads the JWT itself if present
+[functions.get-booking]
+verify_jwt = false
+[functions.release-hold]
+verify_jwt = false
+[functions.payment-initiate]
+verify_jwt = false
+[functions.payment-status]
+verify_jwt = false
+[functions.request-cancellation]
+verify_jwt = false
+[functions.sandbox-resolve]
+verify_jwt = false      # refuses unless PAYMENT_SANDBOX_ENABLED=true
+[functions.admin-action]
+verify_jwt = true

@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource-variable/dm-sans/index.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Brand tokens ─────────────────────────────────────────────────────────
+   Midnight #101A24 · Warm Ivory #E9E0D0 · Champagne #B68B56 · Forest #53695B
+   Text-on-light uses a deeper champagne ("accent") to reach WCAG AA (5.5:1);
+   raw champagne is reserved for fills, rules and dark backgrounds.            */
+:root {
+  --bg: #f6f1e7;
+  --surface: #fbf8f2;
+  --sand: #e9e0d0;
+  --fg: #101a24;
+  --muted: #4a5560;
+  --line: #d9cfbb;
+  --accent: #80592a;
+  --accent-fill: #b68b56;
+  --forest: #53695b;
+  --forest-ink: #3f5448;
+  --danger: #a3341f;
+  --success: #2f6b46;
+  --warning: #8a5a00;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0c141c;
+  --surface: #131f2a;
+  --sand: #101a24;
+  --fg: #efe7d8;
+  --muted: #a9b2b8;
+  --line: #2a3945;
+  --accent: #c9a06a;
+  --accent-fill: #b68b56;
+  --forest: #8fb09b;
+  --forest-ink: #8fb09b;
+  --danger: #ff8f7a;
+  --success: #7fd6a0;
+  --warning: #f0c36a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-sand: var(--sand);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-champagne: var(--accent-fill);
+  --color-forest: var(--forest);
+  --color-forest-ink: var(--forest-ink);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-midnight: #101a24;
+  --color-midnight-soft: #172431;
+  --color-ivory: #e9e0d0;
+  --color-ivory-soft: #f6f1e7;
+  --tracking-luxury: 0.26em;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection { background: var(--accent-fill); color: #101a24; }
+
+/* Typographic scale */
+.display { font-size: clamp(3.1rem, 9vw, 8rem); font-weight: 400; line-height: 0.95; }
+.h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 400; line-height: 1; }
+.h2 { font-size: clamp(2.1rem, 4.4vw, 3.8rem); font-weight: 400; line-height: 1.04; }
+.h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.12; }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; color: var(--muted); max-width: 60ch; }
+.prose-ft { max-width: 68ch; line-height: 1.75; color: var(--muted); }
+.prose-ft p + p { margin-top: 1em; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: var(--tracking-luxury); text-transform: uppercase; color: var(--accent); }
+.hairline { height: 1px; background: var(--line); border: 0; }
+
+/* Utility: sections that sit on midnight regardless of theme */
+.on-midnight { --fg: #efe7d8; --muted: #b6bec4; --line: #2a3945; --accent: #c9a06a; background: #101a24; color: #efe7d8; }
+
+.scrim-hero { background: linear-gradient(180deg, rgb(16 26 36 / 0.55) 0%, rgb(16 26 36 / 0.1) 38%, rgb(16 26 36 / 0.78) 100%); }
+
+@keyframes drift { from { transform: translate3d(-1.5%, 0, 0) scale(1.06); } to { transform: translate3d(1.5%, -1%, 0) scale(1.1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.animate-drift { animation: drift 40s ease-in-out infinite alternate; }
+.skeleton { position: relative; overflow: hidden; background: var(--sand); }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent); animation: shimmer 1.4s infinite; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--accent-fill); color: #101a24; padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+.skip-link:focus { left: 8px; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
+
+@keyframes ft-marquee { to { transform: translateX(-25%); } }
+.ft-marquee { animation: ft-marquee 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ft-marquee { animation: none; } .ft-bgvideo { display: none; } }
+
+/* Moments stage height */
+.on-midnight { --stage-h: min(66svh, 560px); }
+@media (min-width: 1024px) { .on-midnight { --stage-h: 540px; } }
+@media (min-width: 1180px) { .on-midnight { --stage-h: clamp(620px, calc(100svh - 72px), 940px); } }
+
+.ft-frame img { -webkit-user-drag: none; user-select: none; }
